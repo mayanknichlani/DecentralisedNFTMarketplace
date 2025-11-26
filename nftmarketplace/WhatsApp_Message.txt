@@ -1,0 +1,12 @@
+Dear Sir,
+
+I've reviewed the FreeSurfer installation requirements for the MRI longitudinal analysis project. FreeSurfer requires approximately 19GB storage, plus additional space for the AIIMS MRI volumes and processing outputs.
+
+Before installing on my personal laptop, I wanted to ask: Does our lab/institute have a workstation or server with FreeSurfer already installed?
+
+Using institutional resources would also enable easier collaboration with Eeshan and provide better processing power for the analysis.
+
+Please let me know if such resources are available, or if I should proceed with installation on my personal machine.
+
+Thank you,
+Ashwika

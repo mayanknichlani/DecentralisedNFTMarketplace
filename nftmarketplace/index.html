@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NFT Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 min-h-screen text-white">
+    <!-- Header -->
+    <header class="bg-black bg-opacity-50 backdrop-blur-md border-b border-white border-opacity-20">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <svg class="w-8 h-8 text-purple-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            d="M10 2a8 8 0 100 16 8 8 0 000-16zM8 11a1 1 0 112 0 1 1 0 01-2 0zm4 0a1 1 0 112 0 1 1 0 01-2 0z" />
+                    </svg>
+                    <h1
+                        class="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                        NFT Marketplace</h1>
+                </div>
+                <button id="connectWallet"
+                    class="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 px-6 py-2 rounded-lg font-semibold transition-all transform hover:scale-105 shadow-lg">
+                    Connect Wallet
+                </button>
+            </div>
+            <div id="walletInfo" class="mt-3 hidden">
+                <p class="text-sm text-gray-300">Connected: <span id="walletAddress"
+                        class="text-purple-400 font-mono"></span></p>
+                <p class="text-sm text-gray-300">Contract: <span id="contractAddress"
+                        class="text-purple-400 font-mono text-xs"></span></p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-8">
+        <!-- Tabs -->
+        <div class="flex space-x-4 mb-8">
+            <button id="tabMint"
+                class="tab-button bg-white bg-opacity-20 backdrop-blur-md px-6 py-3 rounded-lg font-semibold transition-all hover:bg-opacity-30 border-2 border-transparent">
+                Mint NFT
+            </button>
+            <button id="tabMyNFTs"
+                class="tab-button bg-white bg-opacity-20 backdrop-blur-md px-6 py-3 rounded-lg font-semibold transition-all hover:bg-opacity-30 border-2 border-transparent">
+                My NFTs
+            </button>
+            <button id="tabMarketplace"
+                class="tab-button bg-white bg-opacity-20 backdrop-blur-md px-6 py-3 rounded-lg font-semibold transition-all hover:bg-opacity-30 border-2 border-transparent">
+                Marketplace
+            </button>
+        </div>
+
+        <!-- Mint NFT Section -->
+        <div id="mintSection" class="section hidden">
+            <div
+                class="bg-white bg-opacity-10 backdrop-blur-md rounded-2xl p-8 border border-white border-opacity-20 shadow-2xl max-w-2xl mx-auto">
+                <h2
+                    class="text-3xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    Create Your NFT</h2>
+
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">NFT Name</label>
+                        <input type="text" id="nftName"
+                            class="w-full bg-white bg-opacity-10 border border-white border-opacity-30 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
+                            placeholder="My Awesome NFT">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Description</label>
+                        <textarea id="nftDescription" rows="3"
+                            class="w-full bg-white bg-opacity-10 border border-white border-opacity-30 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
+                            placeholder="Describe your NFT..."></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Upload Image</label>
+                        <input type="file" id="nftImage" accept="image/*"
+                            class="w-full bg-white bg-opacity-10 border border-white border-opacity-30 rounded-lg px-4 py-3 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-purple-500 file:text-white file:cursor-pointer hover:file:bg-purple-600 transition-all">
+                    </div>
+
+                    <div id="imagePreview" class="hidden">
+                        <label class="block text-sm font-semibold mb-2">Preview</label>
+                        <img id="previewImg"
+                            class="w-full max-w-md mx-auto rounded-lg border-2 border-purple-400 shadow-lg">
+                    </div>
+
+                    <button id="mintButton"
+                        class="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 px-8 py-4 rounded-lg font-bold text-lg transition-all transform hover:scale-105 shadow-lg">
+                        Mint NFT
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- My NFTs Section -->
+        <div id="myNFTsSection" class="section hidden">
+            <h2
+                class="text-3xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                My NFT Collection</h2>
+            <div id="myNFTsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- NFT cards will be inserted here -->
+            </div>
+            <div id="noMyNFTs" class="text-center py-12 text-gray-400">
+                <p class="text-xl">You don't own any NFTs yet. Mint one to get started!</p>
+            </div>
+        </div>
+
+        <!-- Marketplace Section -->
+        <div id="marketplaceSection" class="section hidden">
+            <h2
+                class="text-3xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                NFT Marketplace</h2>
+            <div id="marketplaceGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Listed NFT cards will be inserted here -->
+            </div>
+            <div id="noListings" class="text-center py-12 text-gray-400">
+                <p class="text-xl">No NFTs listed for sale yet.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for listing NFT -->
+    <div id="listModal"
+        class="fixed inset-0 bg-black bg-opacity-75 backdrop-blur-sm hidden items-center justify-center z-50">
+        <div
+            class="bg-gradient-to-br from-purple-900 to-indigo-900 rounded-2xl p-8 max-w-md w-full mx-4 border border-white border-opacity-20 shadow-2xl">
+            <h3 class="text-2xl font-bold mb-4">List NFT for Sale</h3>
+            <div class="mb-6">
+                <label class="block text-sm font-semibold mb-2">Price (ETH)</label>
+                <input type="number" id="listPrice" step="0.001" min="0.001"
+                    class="w-full bg-white bg-opacity-10 border border-white border-opacity-30 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    placeholder="0.1">
+            </div>
+            <div class="flex space-x-4">
+                <button id="confirmList"
+                    class="flex-1 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 px-6 py-3 rounded-lg font-semibold transition-all">
+                    List NFT
+                </button>
+                <button id="cancelList"
+                    class="flex-1 bg-white bg-opacity-20 hover:bg-opacity-30 px-6 py-3 rounded-lg font-semibold transition-all">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Messages -->
+    <div id="statusMessage"
+        class="fixed bottom-4 right-4 bg-white bg-opacity-10 backdrop-blur-md border border-white border-opacity-20 rounded-lg px-6 py-4 shadow-2xl hidden max-w-md">
+        <p id="statusText" class="text-sm"></p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
